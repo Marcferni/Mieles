@@ -33,13 +33,13 @@ class ProductoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        /*
         $request->validate([
             'floating_nombre' => ['required'],
             'floating_descripcion' => ['required'],
             'floating_imagen' => ['required', 'image'],
         ]);
-
+        */
         $producto = new Producto();
         $producto->nombre = $request->floating_nombre;
         $producto->descripcion = $request->floating_descripcion;
@@ -74,12 +74,13 @@ class ProductoController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        /*
         $request->validate([
             'floating_nombre' => ['required'],
             'floating_descripcion' => ['required'],
             'floating_imagen' => ['required', 'imagen'],
         ]);
+        */
 
         $articulo = Producto::findorfail($id);
         $articulo->nombre = $request->floating_nombre;
