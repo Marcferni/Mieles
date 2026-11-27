@@ -47,7 +47,7 @@ class User extends Authenticatable
         ];
     }
 
-        public function relacion_Userva() {
+        public function Reserva() {
         return $this->hasMany(Reserva::class,'id_user');
     }
 }

@@ -29,21 +29,22 @@
     </button>
     <div class="hidden w-full md:block md:w-auto" id="navbar-dropdown">
       <ul class="flex flex-col font-medium p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-neutral-primary">
-        <li>
-          <a href="{{ route('reserva.index') }}" class="block py-2 px-3 text-white bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0" aria-current="page">Reservas</a>
-        </li>
-        <li>
-          <a href="{{ route('producto.index') }}" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Productos</a>
-        </li>
-        <li>
-          <a href="#" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Pricing</a>
-        </li>
-        <li>
-          <a href="#" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Contact</a>
-        </li>
+      <li>
+    <a href="{{ route('producto.index') }}"
+       class="{{ request()->routeIs('producto.index') ? 'text-blue-500' : 'text-black' }} block py-2 px-3 rounded md:p-0 rounded">
+        Productos
+    </a>
+</li>
         @auth
+       <li>
+    <a href="{{ route('reserva.index') }}"
+       class="{{ request()->routeIs('reserva.index') ? 'text-blue-500' : 'text-black' }} block py-2 px-3 rounded md:p-0 rounded">
+        Reservas
+    </a>
+</li>
+</li>
           <li>
-            <button id="dropdownNvbarButton" data-dropdown-toggle="dropdownNavbar" class="flex items-center justify-between w-full py-2 px-3 rounded font-medium text-heading md:w-auto hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0">
+            <button id="dropdownNvbarButton" data-dropdown-toggle="dropdownNavbar" class="flex items-center justify-between w-full py-2 px-3 rounded font-medium text-heading md:w-auto md:p-0">
               Usuario 
               <svg class="w-4 h-4 ms-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
           </button>
@@ -51,10 +52,10 @@
           <div id="dropdownNavbar" class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44">
               <ul class="p-2 text-sm text-body font-medium" aria-labelledby="dropdownNvbarButton">
                 <li>
-                  <a href="{{ route('producto.index') }}"  class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">usuario funcional</a>
+                  <a href="{{ route('usuario.show', auth()->id() ) }}"  class="{{ request()->routeIs('usuario.show') ? 'text-blue-500' : 'text-black' }} inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">datos del usuario</a>
                 </li>
                 <li>
-                  <a href="#" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Settings</a>
+                  <a href="{{ route('usuario.buys', auth()->id() ) }}"  class="{{ request()->routeIs('usuario.buys') ? 'text-blue-500' : 'text-black' }} inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">mi carrito</a>
                 </li>
                 <li>
                   <a href="#" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Earnings</a>

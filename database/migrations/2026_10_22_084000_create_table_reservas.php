@@ -13,11 +13,14 @@ return new class extends Migration
     {
         Schema::create('reservas', function (Blueprint $table) {
             $table->id();
+            //esto es llamada de timestamps,es decir una propiedad
             $table->timestamps();
             $table->string('direccion',100);
             $table->date('fecha');
             $table->unsignedBigInteger('id_user');
             $table->foreign('id_user')->references('id')->on('users');
+            //al importar softdeletes,tienes que llamar a la propiedad
+            $table->softDeletes();
         });
     }
 

@@ -82,4 +82,17 @@ class UserController extends Controller
         $usuario->delete();
         return redirect()->route('usuario.index');   
     }
+
+        public function buys(string $id) {
+          /*  asi podria hacerse con eloquent (requiere dos foreachs)
+           * $reserva =  User::with('Reserva')->findorfail($id);
+           * $reserva->Reserva->load('Producto');
+           *return view('usuario.buys')->with('reserva', $reserva);
+           */ 
+          
+           $productos = User::join('reservas','reservas.id_user','users.id')->join('pedidos','pedidos.id_reserva','reservas.id')
+           ->join('productos','productos.id','pedidos.id_producto')->where('users.id',$id)->get();
+           return view('usuario.buys')->with('productos',$productos);
+           
+    }
 }

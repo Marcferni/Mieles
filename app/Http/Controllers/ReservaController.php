@@ -14,16 +14,19 @@ class ReservaController extends Controller
      */
     public function index()
     {
-        $mypickups = Reserva::with('User')->get();
+        $mypickups = Reserva::with('User')->withTrashed()->get();
         return view('reserva.index')->with('reservas',$mypickups);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(Request $request)
     {
-        return view('reserva.create');
+        foreach ($request->query() as $r => $v) {
+           $id = $r;
+        }
+        return view('reserva.create')->with('id',$id);
     }
 
     /**
@@ -34,10 +37,10 @@ class ReservaController extends Controller
         $reservaN = new Reserva();
         $reservaN->fecha = $request->fecha;
         $reservaN->direccion = $request->direccion;
-        $reservaN->id_user = 1;
-        $id_producto = 1;
+        $reservaN->id_user = auth()->id();
+        $id_producto = $request->producto;
         $reservaN->saveOrFail();
-         $reservaN->Producto()->attach($id_producto);
+        $reservaN->Producto()->attach($id_producto);
         return redirect()->route('reserva.index'); 
     
     }
@@ -47,7 +50,7 @@ class ReservaController extends Controller
      */
     public function show(string $id)
     {
-          $cards =  Reserva::with('Producto')->findorfail($id);
+          $cards =  Reserva::withTrashed()->with('Producto')->findorfail($id);
           return view('reserva.show')->with('cards',$cards);
     }
 

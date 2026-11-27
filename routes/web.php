@@ -19,3 +19,6 @@ Route::Resource('/reserva', ReservaController::class);
 Route::Resource('/producto', ProductoController::class);
 
 Route::Resource('/usuario', UserController::class);
+
+//rutas especificas
+Route::get('/usuario/buy/{id}',[UserController::class, 'buys'])->name('usuario.buys');
