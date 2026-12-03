@@ -22,3 +22,4 @@ Route::Resource('/usuario', UserController::class);
 
 //rutas especificas
 Route::get('/usuario/buy/{id}',[UserController::class, 'buys'])->name('usuario.buys');
+Route::post('/reserva/guardarAutorizado',[ReservaController::class, 'guardarAutorizado'])->name('reserva.guardarAutorizado');

@@ -35,7 +35,7 @@
                            @if ($r->deleted_at == null)
                             <tr class="hover:bg-gray-50 transition">
                                 <td class="px-6 py-4 font-medium text-gray-800">
-                                    {{ $r->usuario->name ?? 'N/A' }}
+                                     {{ $r->user->name ?? 'N/A' }}
                                 </td>
                                 <td class="px-6 py-4">
                                     {{ $r->direccion }}
@@ -91,7 +91,7 @@
                            @if ($r->deleted_at !== null)
                             <tr class="hover:bg-gray-50 transition">
                                 <td class="px-6 py-4 font-medium text-gray-800">
-                                    {{ $r->usuario->name ?? 'N/A' }}
+                                        {{ $r->user->name ?? 'N/A' }}
                                 </td>
                                 <td class="px-6 py-4">
                                     {{ $r->direccion }}

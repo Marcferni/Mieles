@@ -34,6 +34,7 @@ class ReservaController extends Controller
      */
     public function store(Request $request)
     {
+        
         $reservaN = new Reserva();
         $reservaN->fecha = $request->fecha;
         $reservaN->direccion = $request->direccion;
@@ -79,5 +80,19 @@ class ReservaController extends Controller
         $resevaB->Producto()->detach();
         $resevaB->delete();
         return redirect()->route('reserva.index');   
+    }
+
+      public function guardarAutorizado($newproducto)
+    {
+        $reservaN = new Reserva();
+        $reservaN->fecha =  $newproducto[1];
+        $reservaN->direccion = $newproducto[2];
+        $reservaN->id_user = auth()->id();
+        $id_producto = $newproducto[0];
+        $reservaN->saveOrFail();
+        $reservaN->Producto()->attach($id_producto);
+        session()->forget('producto');
+        return redirect()->route('reserva.index'); 
+    
     }
 }

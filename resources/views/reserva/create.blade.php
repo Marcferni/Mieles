@@ -1,8 +1,8 @@
-
-  <form method="POST" action="{{ route('reserva.store') }}" class="max-w-md mx-auto">
+<x-page>
+  <form method="GET" action="{{ route('password.confirm') }}" class="max-w-md mx-auto">
     @csrf
     <div class="mb-5">
-       <input type="text" id="producto" name="producto" value={{$id}} class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" required />
+       <input type="hidden" id="producto" name="producto" value={{$id}} class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" required />
     </div>
     <div class="mb-5">
       <label for="fecha" class="block mb-2.5 text-sm font-medium text-heading">Fecha de la reserva</label>
@@ -12,5 +12,10 @@
       <label for="direccion" class="block mb-2.5 text-sm font-medium text-heading">Direccion donde entregar la reserva</label>
       <input type="text" id="direccion" name="direccion" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" required />
     </div>
-    <button type="submit" class="text-black bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Realizar Reserva</button>
+    <div class="mb-5">
+    <label for="cantidad" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Item Weight (kg)</label>
+    <input type="number" name="cantidad" id="cantidad" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" min="1" placeholder="1" required />
+    </div>
+    <button type="submit" class="relative text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center mb-2 dark:border-blue-500 dark:text-blue-500 dark:hover:text-white dark:hover:bg-blue-600 dark:focus:ring-blue-800">Realizar Reserva</button>
   </form>
+</x-page>

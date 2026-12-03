@@ -7,6 +7,7 @@ use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
+use App\Http\Controllers\ReservaController;
 
 class ConfirmablePasswordController extends Controller
 {
@@ -15,8 +16,13 @@ class ConfirmablePasswordController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function show()
+    public function show(Request $request)
     {
+        $newproducto = [$request->producto,$request->fecha,$request->direccion];
+        
+    session(['producto' => $newproducto]);
+
+
         return view('auth.confirm-password');
     }
 
@@ -28,6 +34,8 @@ class ConfirmablePasswordController extends Controller
      */
     public function store(Request $request)
     {
+         $newproducto = session('producto');
+
         if (! Auth::guard('web')->validate([
             'email' => $request->user()->email,
             'password' => $request->password,
@@ -37,8 +45,8 @@ class ConfirmablePasswordController extends Controller
             ]);
         }
 
-        $request->session()->put('auth.password_confirmed_at', time());
-
-        return redirect()->intended(RouteServiceProvider::HOME);
+        $reservaController = new ReservaController();
+        return $reservaController->guardarAutorizado($newproducto);
     }
 }
+
