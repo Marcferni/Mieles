@@ -46,7 +46,7 @@
                                 <td class="px-6 py-4 text-center">
                                     <div class="inline-flex items-center space-x-2">
                                         <!-- Botón Ver Detalles -->
-                                        <a href="{{ route('reserva.show', $r->id) }}" 
+                                        <a href="{{ route('reserva.show', $r->fecha) }}" 
                                            class="px-3 py-1.5 border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-medium text-xs rounded-lg transition">
                                             Ver factura
                                         </a>

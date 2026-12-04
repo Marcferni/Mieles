@@ -14,8 +14,15 @@ class ReservaController extends Controller
      */
     public function index()
     {
-        $mypickups = Reserva::with('User')->withTrashed()->get();
+        $mypickups = Reserva::with('User')->withTrashed()->get()->unique('fecha');
         return view('reserva.index')->with('reservas',$mypickups);
+
+        /**
+         * esto tambien puedes hacerlo asi
+         * $mypickups = Reserva::select('users.nombre,reservas.direccion,reservas.fecha)->join('users','users.id','reservas.id_user)
+         *->distinct()->get();
+         * 
+         */
     }
 
     /**
@@ -51,7 +58,7 @@ class ReservaController extends Controller
      */
     public function show(string $id)
     {
-          $cards =  Reserva::withTrashed()->with('Producto')->findorfail($id);
+          $cards =  Reserva::withTrashed()->with('Producto')->where('fecha',$id)->get();
           return view('reserva.show')->with('cards',$cards);
     }
 
