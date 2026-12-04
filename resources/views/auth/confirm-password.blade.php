@@ -1,5 +1,8 @@
 <x-page>
-        
+
+
+        //esta es ka vista por defecto de confirm password,es un simple formulario que pasara hacia su metodo de comprobacion(imaginatelo
+        como si fuera un store para entender mecanica)
         <div class="mb-4 text-sm text-gray-600">
              Para poder finalizar una compra meta su contraseña de usuario
         </div>

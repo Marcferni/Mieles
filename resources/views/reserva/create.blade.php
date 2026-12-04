@@ -1,6 +1,10 @@
 <x-page>
+
+
+  //para poder pasar a la vista de password confirm tuve que cambiar el metodo del formulario a GET porque password.confirm va por GET
   <form method="GET" action="{{ route('password.confirm') }}" class="max-w-md mx-auto">
     @csrf
+    //se le paso por campo hidden el id del producto que eso creo que ya lo explique una vez
     <div class="mb-5">
        <input type="hidden" id="producto" name="producto" value={{$id}} class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" required />
     </div>

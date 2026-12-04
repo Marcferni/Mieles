@@ -84,6 +84,8 @@ class ReservaController extends Controller
 
       public function guardarAutorizado($newproducto)
     {
+        //esto es guardar autorizado que solo es un metodo copia de store solo cambiando que recibire el objeto $newproducto
+        
         $reservaN = new Reserva();
         $reservaN->fecha =  $newproducto[1];
         $reservaN->direccion = $newproducto[2];

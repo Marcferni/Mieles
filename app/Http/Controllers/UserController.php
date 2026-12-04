@@ -85,8 +85,11 @@ class UserController extends Controller
 
         public function buys(string $id) {
           /*  asi podria hacerse con eloquent (requiere dos foreachs)
+          //en esta linea sacas un objeto de tipo reserva con los datos de usuario
            * $reserva =  User::with('Reserva')->findorfail($id);
+           //aqui para cargar los datos de la reserva,llamas a la clase Reserva y te dice que te carge el metodo producto
            * $reserva->Reserva->load('Producto');
+           //aqui pasas con la variable reservas + producto cargado
            *return view('usuario.buys')->with('reserva', $reserva);
            */ 
           
