@@ -6,7 +6,7 @@
             <h1 class="text-2xl font-bold text-gray-800">Lista de Productos</h1>
             @if(auth()->check() && auth()->user()->admin)
                 <a href="{{ route('producto.create') }}" 
-                class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition shadow-sm">
+                   class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition shadow-sm">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                     </svg>
@@ -37,15 +37,17 @@
                             {{ $producto->nombre }}
                         </h3>
 
-                        <a href="{{ route('producto.show', $producto->id) }}" 
-                           class="w-full text-center px-4 py-2 border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-medium text-sm rounded-lg transition">
-                            Ver detalles
-                        </a>
-                         <a href="{{ route('reserva.create', $producto->id) }}">
-                <button type="button" class="relative right-3 text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center mb-2 dark:border-blue-500 dark:text-blue-500 dark:hover:text-white dark:hover:bg-blue-600 dark:focus:ring-blue-800">
-                     Realizar reserva
-                </button>
-            </a>
+                        <div class="flex flex-col gap-2">
+                            <a href="{{ route('producto.show', $producto->id) }}" 
+                               class="w-full text-center px-4 py-2 border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-medium text-sm rounded-lg transition">
+                                Ver detalles
+                            </a>
+
+                            <a href="{{ route('reserva.create', $producto->id) }}" 
+                               class="w-full text-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-lg transition shadow-sm">
+                                Realizar reserva
+                            </a>
+                        </div>
                     </div>
                 </div>
             @endforeach

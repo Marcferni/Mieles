@@ -1,23 +1,60 @@
-<x-page> 
-    <div class="min-h-screen flex items-center justify-center">
-            <div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs">
-                    @foreach($cards as $p)
-                      @foreach($p->Producto as $v)
-                        <h3 class="mt-6 mb-2 text-2xl font-semibold tracking-tight text-heading text-center">nombre</h3>
-                        <p class="text-center">{{$v->nombre}}</p>
+<x-page>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-                        <h3 class="mt-6 mb-2 text-2xl font-semibold tracking-tight text-heading text-center">descripcion</h3>
-                        <p class="text-center">{{$v->descripcion}}</p>
-
-                        <h3 class="mt-6 mb-2 text-2xl font-semibold tracking-tight text-heading text-center">imagen</h3>
-                        <p class="text-center">{{$v->imagen}}</p>
-                   @endforeach
-                @endforeach
-                <a href="{{ route('reserva.index') }}">
-                <button type="button" class="relative right-3 text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center mb-2 dark:border-blue-500 dark:text-blue-500 dark:hover:text-white dark:hover:bg-blue-600 dark:focus:ring-blue-800">
-                    Volver a las reservas
-                </button>
-                </a>
+        <!-- Encabezado y botón de volver -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Detalle de la Reserva</h1>
+                <p class="text-sm text-gray-500">Productos incluidos en esta reserva</p>
             </div>
+
+            <a href="{{ route('reserva.index') }}"
+               class="inline-flex items-center px-4 py-2 border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-medium text-sm rounded-lg transition">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Volver a las reservas
+            </a>
         </div>
+
+        <!-- Cuadrícula de productos de la reserva -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach ($cards as $p)
+                @foreach ($p->Producto as $v)
+                    <div class="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+
+                        <!-- Imagen del producto -->
+                        <div class="w-full h-48 bg-gray-100 flex items-center justify-center overflow-hidden">
+                            @if (!empty($v->imagen) && \Illuminate\Support\Str::contains($v->imagen, '/'))
+                                <img src="{{ asset('storage/' . $v->imagen) }}"
+                                     alt="{{ $v->nombre }}"
+                                     class="w-full h-full object-cover">
+                            @else
+                                <span class="text-sm text-gray-400">Sin imagen</span>
+                            @endif
+                        </div>
+
+                        <!-- Nombre y descripción -->
+                        <div class="p-5 flex-grow">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                                Nombre
+                            </span>
+                            <h2 class="text-lg font-bold text-gray-900 mt-0.5 mb-3">
+                                {{ $v->nombre }}
+                            </h2>
+
+                            <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                                Descripción
+                            </span>
+                            <p class="text-sm text-gray-600 mt-0.5 leading-relaxed">
+                                {{ $v->descripcion }}
+                            </p>
+                        </div>
+
+                    </div>
+                @endforeach
+            @endforeach
+        </div>
+
+    </div>
 </x-page>

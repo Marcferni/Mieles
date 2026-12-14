@@ -12,15 +12,39 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/roster', [PersonajeController::class, 'index']);
 
-Route::Resource('/reserva', ReservaController::class);
+//Route::get('/roster', [PersonajeController::class, 'index']); [No tiene uso]
 
-Route::Resource('/producto', ProductoController::class);
 
-Route::Resource('/usuario', UserController::class);
+Route::Resource('/producto', ProductoController::class)->except(['index']);
 
-//rutas especificas
+Route::Resource('/reserva', ReservaController::class)->except(['index']);
+
+// Gestión de usuarios: solo administradores
+Route::Resource('/usuario', UserController::class)
+    ->except(['show', 'index', 'buys'])
+    ->middleware('admin');
+
+
+
+//Rutas especificas
+
 //como yo cree un metodo aparte para una funcion,el controlador de recursos por defecto no lo coge,entonces le cree su ruta aparte
-Route::get('/usuario/buy/{id}',[UserController::class, 'buys'])->name('usuario.buys');
+Route::get('/usuario/compras/{id}',[UserController::class, 'buys'])->name('usuario.buys');
 Route::post('/reserva/guardarAutorizado',[ReservaController::class, 'guardarAutorizado'])->name('reserva.guardarAutorizado');
+
+// Perfil individual: usuarios autenticados
+Route::get('/usuario/{id}', [UserController::class, 'show'])
+    ->middleware('auth')
+    ->name('usuario.show');
+
+Route::patch('/usuarios/{usuario}/toggle-admin', [UserController::class, 'toggleAdmin'])
+       ->name('usuario.toggleAdmin');
+
+
+// Y como yo queria cambiarles los nombres a algunas rutas puntualizo cuales [Marcos]
+Route::get('/catálogo',[ProductoController::class, 'index'])->name('producto.index');
+
+Route::get('/reservas',[ReservaController::class, 'index'])->name('reserva.index');
+
+Route::get('/usuarios',[UserController::class, 'index'])->name('usuario.index')->middleware('admin');

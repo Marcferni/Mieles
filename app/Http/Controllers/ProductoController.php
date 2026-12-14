@@ -70,9 +70,9 @@ class ProductoController extends Controller
     {
         //
         $articulo = Producto::findorfail($id);
-        $articulo->nombre = $request->floating_nombre;
-        $articulo->descripcion = $request->floating_descripcion;
-        $articulo->imagen = $request->floating_imagen;
+        $articulo->nombre = $request->nombre;
+        $articulo->descripcion = $request->descripcion;
+        $articulo->imagen = $request->file('imagen')->store('imagenes', 'public');
         $articulo->timestamps = false;
         $articulo->saveorfail();
         return redirect()->route('producto.show', $id);

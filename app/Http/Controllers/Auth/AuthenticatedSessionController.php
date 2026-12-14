@@ -34,7 +34,8 @@ class AuthenticatedSessionController extends Controller
 
         $user = $request->user();
         $isAdmin = optional($user)->admin;
-        return redirect()->route('reserva.index');
+        $id = optional($user)->id;
+        return redirect()->route('usuario.show', $id);
         
     }
 
@@ -52,6 +53,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect()->route('reserva.index');
+        return redirect()->route('producto.index');
     }
 }
