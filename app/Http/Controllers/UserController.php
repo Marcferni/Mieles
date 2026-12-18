@@ -6,9 +6,26 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
+use App\Http\Middleware\AdminMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class UserController extends Controller
+
+
+
+class UserController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+   
+      return [
+            new Middleware(
+                AdminMiddleware::class,
+                only: ['index', 'create', 'store', 'toggleAdmin']
+                ),
+            ];
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -66,10 +83,7 @@ class UserController extends Controller
      */
     public function edit(string $id)
     {
-        if (!auth()->user()->admin && auth()->id() != $id) {
-            return redirect()->route('producto.index');
-        }
-        //
+     
         $usuario = User::select('*')->where('id', $id)->get();
         return view('usuario.edit')->with('usuario', $usuario); 
     }
@@ -79,9 +93,6 @@ class UserController extends Controller
      */
     public function update(Request $request, string $id)
     {   
-        if (!auth()->user()->admin && auth()->id() != $id) {
-            return redirect()->route('producto.index');
-        }
 
         $usuario = User::findOrFail($id);
 
@@ -101,10 +112,7 @@ class UserController extends Controller
      */
     public function destroy(string $id)
     {
-        if (!auth()->user()->admin && auth()->id() != $id) {
-            return redirect()->route('producto.index');
-        }
-
+       
         $usuario = User::findorFail($id);
         $usuario->delete();
         return redirect()->route('usuario.index');   
@@ -124,10 +132,9 @@ class UserController extends Controller
             return redirect()->route('producto.index');
         }
 
-        $productos = User::join('reservas','reservas.id_user','users.id')->join('pedidos','pedidos.id_reserva','reservas.id')
-        ->join('productos','productos.id','pedidos.id_producto')->where('users.id',$id)->get();
+        $productos =  User::with('Reserva.Producto')->where('id', $id)->get()->unique('fecha');
         return view('usuario.buys')->with('productos',$productos);
-           
+        
     }
 
     public function toggleAdmin($id)
@@ -137,16 +144,15 @@ class UserController extends Controller
 
         $usuario = User::findOrFail($id);
 
-        // Evita quitarte a ti mismo el rol de admin
-        if ($usuario->id === auth()->id()) {
-            return redirect()->route('usuario.index');
-        }
 
         $usuario->admin = !$usuario->admin;
 
         $usuario->save();
 
         return redirect()->route('usuario.index');
+    }
+    public function historial(string $id){
+       return view('usuario.historial');
     }
 
 }

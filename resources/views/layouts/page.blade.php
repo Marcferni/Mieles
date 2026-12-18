@@ -42,13 +42,20 @@
                     </li>
 
                     @auth
-
+                        @if(auth()->user()->admin)
                         <li>
                             <a href="{{ route('reserva.index') }}"
                                 class="{{ request()->routeIs('reserva.index') ? 'text-blue-500' : 'text-black' }} block py-2 px-3 rounded md:p-0 rounded">
                                 Reservas
                             </a>
                         </li>
+                             <li>
+                            <a href="{{ route('usuario.index') }}"
+                                class="{{ request()->routeIs('usuario.index') ? 'text-blue-500' : 'text-black' }} block py-2 px-3 rounded md:p-0 rounded">
+                                Administracion de usuarios
+                            </a>
+                        </li>
+                        @endif
 
                         <li>
                             <button id="dropdownNvbarButton"
@@ -88,9 +95,9 @@
                                     </li>
 
                                     <li>
-                                        <a href="#"
-                                            class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
-                                            Earnings
+                                        <a href="{{ route('usuario.historial', auth()->id()) }}"
+                                            class="{{ request()->routeIs('usuario.historial') ? 'text-blue-500' : 'text-black' }} inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+                                            Historial de compras
                                         </a>
                                     </li>
 

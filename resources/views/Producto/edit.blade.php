@@ -72,7 +72,7 @@
 
                 <!-- Botones de Acción -->
                 <div class="flex items-center justify-end space-x-4 pt-4 border-t border-gray-100">
-                    <a href="{{ route('producto.index') }}" 
+                    <a href="{{ route('usuario') }}" 
                        class="px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 font-medium text-sm rounded-lg transition">
                         Cancelar
                     </a>

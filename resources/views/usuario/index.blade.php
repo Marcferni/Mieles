@@ -60,10 +60,12 @@
                                 </td>
                                 <td class="px-6 py-4 text-right whitespace-nowrap">
                                     <div class="inline-flex items-center justify-end gap-2">
+                                        @if(auth()->id() !== $u->id)
                                         <a href="{{ route('usuario.show', $u->id) }}"
                                            class="px-3 py-1.5 border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-medium text-xs rounded-lg transition">
                                             Ver detalles del usuario
                                         </a>
+                                        @endif
 
                                         <form action="{{ route('usuario.toggleAdmin', $u->id) }}"
                                               method="POST"

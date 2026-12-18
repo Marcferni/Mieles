@@ -6,9 +6,24 @@ use Illuminate\Http\Request;
 use App\Models\Reserva;
 use Illuminate\Support\Facades\DB;
 
+use App\Http\Middleware\AdminMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class ReservaController extends Controller
+
+class ReservaController extends Controller implements HasMiddleware
 {
+
+    public static function middleware(): array
+    {
+         return [
+            new Middleware(
+                AdminMiddleware::class,
+                except: ['create']
+            ),
+        ];
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -98,10 +113,21 @@ class ReservaController extends Controller
         $reservaN->direccion = $newproducto[2];
         $reservaN->id_user = auth()->id();
         $id_producto = $newproducto[0];
+        $reservaN->cancelacion = 0;
         $reservaN->saveOrFail();
         $reservaN->Producto()->attach($id_producto);
         session()->forget('producto');
         return redirect()->route('reserva.index'); 
     
+    }
+    public function cancelarReserva($id) {
+        $reservas = Reserva::whereIn('fecha', $id)->get();
+
+foreach ($reservas as $reserva) {
+    $reserva->cancelacion = !$reserva->cancelacion;
+    $reserva->save();
+}
+
+return redirect()->route('producto.index');
     }
 }

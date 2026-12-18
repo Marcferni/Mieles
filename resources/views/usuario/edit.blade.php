@@ -3,7 +3,7 @@
         
         <!-- Botón de Volver -->
         <div class="mb-6">
-            <a href="{{ route('usuario.index') }}" 
+            <a href="{{ route('producto.index') }}" 
                class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 transition">
                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
@@ -58,7 +58,7 @@
                             <div class="w-20 h-20 bg-gray-100 rounded-lg overflow-hidden border border-gray-200 flex-shrink-0">
                                 <img src="{{ asset('storage/' . $u->imagen) }}" alt="{{ $u->nombre }}" class="w-full h-full object-cover">
                             </div>
-                            <span class="text-sm text-gray-500">Imagen actual cargada en el sistema. Selecciona una nueva solo si deseas reemplazarla.</span>
+                            <span class="text-sm text-gray-500"></span>
                         </div>
                     @endif
 
@@ -71,7 +71,7 @@
 
                 <!-- Botones de Acción -->
                 <div class="flex items-center justify-end space-x-4 pt-4 border-t border-gray-100">
-                    <a href="{{ route('usuario.index') }}" 
+                    <a href="{{ route('usuario.show' , auth()->id() ) }}" 
                        class="px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 font-medium text-sm rounded-lg transition">
                         Cancelar
                     </a>

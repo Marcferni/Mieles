@@ -17,7 +17,7 @@ class AdminMiddleware
     {
         if (!auth()->check() || !auth()->user()->admin) {
             return redirect()->route('producto.index');
-        }
+}
 
         return $next($request);
     }

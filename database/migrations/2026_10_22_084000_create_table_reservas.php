@@ -19,6 +19,7 @@ return new class extends Migration
             $table->date('fecha');
             $table->unsignedBigInteger('id_user');
             $table->foreign('id_user')->references('id')->on('users');
+            $table->boolean('cancelacion');
             //al importar softdeletes,tienes que llamar a la propiedad
             $table->softDeletes();
         });

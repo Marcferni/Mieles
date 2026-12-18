@@ -27,11 +27,13 @@
             </p>
 
             <!-- Acciones adicionales o separador -->
+              @if(auth()->id() == $usuario->id)
             <div class="pt-6 border-t border-gray-100 flex justify-center gap-3">
                 <a href="{{ route('usuario.edit', $usuario->id) }}" 
                 class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-lg shadow-sm transition">
                     Editar
                 </a>
+                @endif
                 @if(auth()->user()->admin)
                     <a href="{{ route('usuario.index') }}" class="px-5 py-2 bg-blue-600 
                     hover:bg-blue-700 text-white font-medium text-sm rounded-lg shadow-sm transition">

@@ -16,7 +16,8 @@ class Reserva extends Model
         'id',
         'direccion',
         'fecha',
-        'id_user'
+        'id_user',
+        'cancelacion'
     ];
 
     public function User() {
