@@ -23,7 +23,7 @@ class ConfirmablePasswordController extends Controller
     public function show(Request $request)
     {
         //como tu has pasado a traves de la request,guardas en un array los datos de la request
-        $newproducto = [$request->producto,$request->fecha,$request->direccion];
+        $newproducto = [$request->producto,$request->fecha,$request->direccion,$request->pago];
         
         //para guardar variables en session se puede hacer asi,funciona como un array asociativo o hashmap(clave,valor)
     session(['producto' => $newproducto]);

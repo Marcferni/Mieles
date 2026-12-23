@@ -36,12 +36,20 @@
 
                         <!-- Nombre y descripción -->
                         <div class="p-5 flex-grow">
+                            <div class="flex items-center justify-between gap-4">
                             <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">
                                 Nombre
                             </span>
-                            <h2 class="text-lg font-bold text-gray-900 mt-0.5 mb-3">
+                            <h2 class="text-lg font-bold text-gray-900">
                                 {{ $v->nombre }}
                             </h2>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                                precio
+                            </span>
+                            <h2 class="text-lg font-bold text-gray-900">
+                                {{ $v->precio }} €
+                            </h2>
+                            </div>
 
                             <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">
                                 Descripción
@@ -50,11 +58,20 @@
                                 {{ $v->descripcion }}
                             </p>
                         </div>
-
                     </div>
                 @endforeach
             @endforeach
         </div>
+       <div class="w-full bg-white border border-gray-200 rounded-xl shadow-sm px-6 py-4 mt-4 flex items-center justify-between">
 
+    <span class="text-sm font-semibold uppercase tracking-wider text-gray-500">
+        Precio Total
+    </span>
+
+    <p class="text-xl font-bold text-gray-800">
+        {{ $total }} €
+    </p>
+
+</div>
     </div>
 </x-page>

@@ -17,6 +17,7 @@ class Producto extends Model
         'nombre',
         'descripcion',
         'imagen',
+        'precio'
     ];
 
     public function relacion_Proderva() {

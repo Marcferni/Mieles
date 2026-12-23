@@ -33,9 +33,15 @@
 
                     <!-- Información y Acciones -->
                     <div class="p-4 flex flex-col flex-grow justify-between">
+                     <div class="flex items-center justify-between gap-4">
                         <h3 class="text-lg font-semibold text-gray-800 mb-4 truncate" title="{{ $producto->nombre }}">
                             {{ $producto->nombre }}
                         </h3>
+                        <h3  class="text-lg font-semibold text-gray-800 mb-4 truncate" title="{{ $producto->nombre }}">
+                            {{ $producto->precio }} €
+                        </h3>
+                     </div>
+
 
                         <div class="flex flex-col gap-2">
                             <a href="{{ route('producto.show', $producto->id) }}" 

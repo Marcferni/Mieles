@@ -74,7 +74,8 @@ class ReservaController extends Controller implements HasMiddleware
     public function show(string $id)
     {
           $cards =  Reserva::withTrashed()->with('Producto')->where('fecha',$id)->get();
-          return view('reserva.show')->with('cards',$cards);
+          $total =  Reserva::withTrashed()->with('Producto')->where('fecha',$id)->get()->sum(fn($reserva) => $reserva->Producto->sum('precio'));
+          return view('reserva.show')->with('cards',$cards)->with('total',$total);
     }
 
     /**

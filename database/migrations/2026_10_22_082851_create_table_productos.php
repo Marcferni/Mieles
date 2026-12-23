@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('nombre',100);
             $table->string('descripcion',5000);
             $table->string('imagen');
+            $table->integer('precio');
         });
     }
 
