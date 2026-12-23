@@ -19,7 +19,7 @@ class ReservaController extends Controller implements HasMiddleware
          return [
             new Middleware(
                 AdminMiddleware::class,
-                except: ['create']
+                except: ['create','cancelarReserva']
             ),
         ];
     }
@@ -120,8 +120,8 @@ class ReservaController extends Controller implements HasMiddleware
         return redirect()->route('reserva.index'); 
     
     }
-    public function cancelarReserva($id) {
-        $reservas = Reserva::whereIn('fecha', $id)->get();
+    public function cancelarReserva($fecha) {
+        $reservas = Reserva::where('fecha', $fecha)->get();
 
 foreach ($reservas as $reserva) {
     $reserva->cancelacion = !$reserva->cancelacion;

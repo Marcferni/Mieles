@@ -132,7 +132,7 @@ class UserController extends Controller implements HasMiddleware
             return redirect()->route('producto.index');
         }
 
-        $productos =  User::with('Reserva.Producto')->where('id', $id)->get()->unique('fecha');
+        $productos =  User::with('Reserva')->where('id', $id)->get()->unique('fecha');
         return view('usuario.buys')->with('productos',$productos);
         
     }
@@ -152,7 +152,26 @@ class UserController extends Controller implements HasMiddleware
         return redirect()->route('usuario.index');
     }
     public function historial(string $id){
-       return view('usuario.historial');
+        
+        /*  asi podria hacerse con eloquent (requiere dos foreachs)
+        //en esta linea sacas un objeto de tipo reserva con los datos de usuario
+        * $reserva =  User::with('Reserva')->findorfail($id);
+        //aqui para cargar los datos de la reserva,llamas a la clase Reserva y te dice que te carge el metodo producto
+        * $reserva->Reserva->load('Producto');
+        //aqui pasas con la variable reservas + producto cargado
+        *return view('usuario.buys')->with('reserva', $reserva);
+        */ 
+
+        if (!auth()->user()->admin && auth()->id() != $id) {
+            return redirect()->route('producto.index');
+        }
+$productos = User::with([
+    'Reserva' => function ($query) {
+        $query->withTrashed();
+    }
+])->where('id', $id)->get()->unique('fecha');
+
+return view('usuario.historial')->with('productos', $productos);
     }
 
 }

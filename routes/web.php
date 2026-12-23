@@ -31,7 +31,7 @@ Route::Resource('/usuario', UserController::class);
 //como yo cree un metodo aparte para una funcion,el controlador de recursos por defecto no lo coge,entonces le cree su ruta aparte
 Route::get('/usuario/compras/{id}',[UserController::class, 'buys'])->name('usuario.buys');
 Route::post('/reserva/guardarAutorizado',[ReservaController::class, 'guardarAutorizado'])->name('reserva.guardarAutorizado');
-Route::put('/reserva/cancelarReserva/{id}',[ReservaController::class, 'cancelarReserva'])->name('reserva.cancelarReserva');
+Route::put('/reserva/cancelarReserva/{fecha}',[ReservaController::class, 'cancelarReserva'])->name('reserva.cancelarReserva');
 Route::get('/usuario/historial/{id}',[UserController::class, 'historial'])->name('usuario.historial');
 
 // Perfil individual: usuarios autenticados
